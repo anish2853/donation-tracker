@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <span class="heart-icon">❤️</span>
+                Donation Dashboard
+            </h1>
+            <p class="subtitle">Track your fundraising progress</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">$</div>
+                <div class="stat-content">
+                    <p class="stat-label">Total Donations</p>
+                    <p class="stat-value" id="totalDonations">$0</p>
+                    <p class="stat-subtitle" id="totalSubtitle">All time contributions</p>
+                    <p class="stat-change positive" id="totalChange">↑ 0% vs last month</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <p class="stat-label">Number of Donors</p>
+                    <p class="stat-value" id="numberOfDonors">0</p>
+                    <p class="stat-subtitle" id="donorsSubtitle">Unique contributors</p>
+                    <p class="stat-change positive" id="donorsChange">↑ 0% vs last month</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <p class="stat-label">Average Donation</p>
+                    <p class="stat-value" id="averageDonation">$0</p>
+                    <p class="stat-subtitle">Per contribution</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="chart-section">
+                <h2>Donation Trends</h2>
+                <p class="section-description">Monthly donation activity over the past 6 months</p>
+                <div class="chart-container">
+                    <canvas id="donationChart"></canvas>
+                </div>
+            </div>
+
+            <div class="table-section">
+                <h2>Recent Donations</h2>
+                <p class="section-description">Latest contributions to your campaigns</p>
+                <div class="table-container">
+                    <table id="donationsTable">
+                        <thead>
+                            <tr>
+                                <th>DONOR</th>
+                                <th>CAMPAIGN</th>
+                                <th>AMOUNT</th>
+                                <th>DATE</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donationsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
